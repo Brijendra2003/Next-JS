@@ -1,0 +1,104 @@
+Backend Structure (Industrial Based)
+backend/
+│
+├── src/
+│   │
+│   ├── config/
+│   │   ├── env.ts
+│   │   ├── db.ts
+│   │   ├── jwt.ts
+│   │   └── cors.ts
+│   │
+│   ├── modules/
+│   │   │
+│   │   ├── auth/
+│   │   │   ├── auth.routes.ts
+│   │   │   ├── auth.controller.ts
+│   │   │   ├── auth.service.ts
+│   │   │   ├── auth.repository.ts
+│   │   │   ├── auth.validation.ts
+│   │   │   ├── auth.types.ts
+│   │   │   └── auth.constants.ts
+│   │   │
+│   │   ├── students/
+│   │   │   ├── student.routes.ts
+│   │   │   ├── student.controller.ts
+│   │   │   ├── student.service.ts
+│   │   │   ├── student.repository.ts
+│   │   │   ├── student.validation.ts
+│   │   │   ├── student.types.ts
+│   │   │   └── student.constants.ts
+│   │   │
+│   │   ├── teachers/
+│   │   │   ├── teacher.routes.ts
+│   │   │   ├── teacher.controller.ts
+│   │   │   ├── teacher.service.ts
+│   │   │   ├── teacher.repository.ts
+│   │   │   ├── teacher.validation.ts
+│   │   │   └── teacher.types.ts
+│   │   │
+│   │   ├── attendance/
+│   │   │   ├── attendance.routes.ts
+│   │   │   ├── attendance.controller.ts
+│   │   │   ├── attendance.service.ts
+│   │   │   ├── attendance.repository.ts
+│   │   │   ├── attendance.validation.ts
+│   │   │   └── attendance.types.ts
+│   │   │
+│   │   └── timetable/
+│   │       ├── timetable.routes.ts
+│   │       ├── timetable.controller.ts
+│   │       ├── timetable.service.ts
+│   │       ├── timetable.repository.ts
+│   │       └── timetable.types.ts
+│   │
+│   ├── routes/
+│   │   └── index.ts
+│   │
+│   ├── middleware/
+│   │   ├── auth.middleware.ts
+│   │   ├── role.middleware.ts
+│   │   ├── error.middleware.ts
+│   │   ├── logger.middleware.ts
+│   │   └── validate.middleware.ts
+│   │
+│   ├── utils/
+│   │   ├── ApiError.ts
+│   │   ├── ApiResponse.ts
+│   │   ├── jwt.ts
+│   │   ├── hash.ts
+│   │   ├── date.ts
+│   │   └── generateId.ts
+│   │
+│   ├── database/
+│   │   ├── migrations/
+│   │   ├── seeders/
+│   │   └── schema/
+│   │
+│   ├── types/
+│   │   ├── express.d.ts
+│   │   └── common.types.ts
+│   │
+│   ├── app.ts
+│   └── server.ts
+│
+├── prisma/
+│   ├── schema.prisma
+│   └── migrations/
+│
+├── tests/
+│   ├── auth/
+│   ├── students/
+│   └── attendance/
+│
+├── uploads/
+│
+├── logs/
+│
+├── .env
+├── .env.example
+├── .gitignore
+├── tsconfig.json
+├── package.json
+├── nodemon.json
+└── README.md

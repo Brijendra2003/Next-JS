@@ -1,0 +1,125 @@
+Full Project Structure
+project-root/
+│
+├── frontend/
+├── backend/
+├── docs/
+├── docker/
+├── .gitignore
+├── README.md
+├── docker-compose.yml
+
+
+Frontend Structure (Industrial Based)
+frontend/
+│
+├── public/
+│   ├── images/
+│   ├── icons/
+│   └── fonts/
+│
+├── src/
+│   │
+│   ├── app/
+│   │   ├── layout.tsx
+│   │   ├── page.tsx
+│   │   ├── loading.tsx
+│   │   ├── error.tsx
+│   │   │
+│   │   ├── auth/
+│   │   │   ├── login/
+│   │   │   │   └── page.tsx
+│   │   │   │
+│   │   │   └── register/
+│   │   │       └── page.tsx
+│   │   │
+│   │   ├── dashboard/
+│   │   │   ├── layout.tsx
+│   │   │   ├── page.tsx
+│   │   │   ├── students/
+│   │   │   ├── teachers/
+│   │   │   └── attendance/
+│   │   │
+│   │   └── api/
+│   │
+│   ├── components/
+│   │   ├── ui/
+│   │   │   ├── Button.tsx
+│   │   │   ├── Input.tsx
+│   │   │   ├── Modal.tsx
+│   │   │   └── Table.tsx
+│   │   │
+│   │   ├── forms/
+│   │   ├── layout/
+│   │   ├── dashboard/
+│   │   └── shared/
+│   │
+│   ├── context/
+│   │   ├── AuthContext.tsx
+│   │   └── ThemeContext.tsx
+│   │
+│   ├── hooks/
+│   │   ├── useAuth.ts
+│   │   ├── useTheme.ts
+│   │   └── useDebounce.ts
+│   │
+│   ├── services/
+│   │   ├── api.ts
+│   │   ├── auth.service.ts
+│   │   ├── student.service.ts
+│   │   └── attendance.service.ts
+│   │
+│   ├── lib/
+│   │   ├── axios.ts
+│   │   ├── validators.ts
+│   │   ├── utils.ts
+│   │   └── constants.ts
+│   │
+│   ├── store/
+│   │   ├── authStore.ts
+│   │   └── studentStore.ts
+│   │
+│   ├── types/
+│   │   ├── auth.types.ts
+│   │   ├── student.types.ts
+│   │   └── common.types.ts
+│   │
+│   ├── styles/
+│   │   └── globals.css
+│   │
+│   └── middleware.ts
+│
+├── .env.local
+├── next.config.ts
+├── tsconfig.json
+├── package.json
+└── eslint.config.js
+
+
+api.ts
+Usually contains centralized Axios configuration.
+import axios from "axios";
+
+export const api = axios.create({
+  baseURL: "http://localhost:5000/api",
+  withCredentials: true,
+});
+
+
+
+
+student.service.ts
+
+import { api } from "./api";
+
+export const studentService = {
+  getStudents: async () => {
+    const res = await api.get("/students");
+    return res.data;
+  },
+
+  createStudent: async (data: CreateStudentPayload) => {
+    const res = await api.post("/students", data);
+    return res.data;
+  },
+};

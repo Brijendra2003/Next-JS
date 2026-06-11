@@ -1,0 +1,197 @@
+patil-builders/
+│
+├── public/
+│   ├── images/
+│   ├── icons/
+│   └── fonts/
+│
+├── src/
+│   │
+│   ├── app/
+│   │   │
+│   │   ├── (public)/
+│   │   │   ├── layout.tsx
+│   │   │   ├── page.tsx                          ← Home
+│   │   │   │
+│   │   │   ├── about/
+│   │   │   │   └── page.tsx
+│   │   │   │
+│   │   │   ├── projects/
+│   │   │   │   ├── page.tsx                      ← All Projects
+│   │   │   │   └── [slug]/
+│   │   │   │       └── page.tsx                  ← Single Project (dynamic)
+│   │   │   │
+│   │   │   ├── blogs/
+│   │   │   │   ├── page.tsx                      ← All Blogs
+│   │   │   │   └── [slug]/
+│   │   │   │       └── page.tsx                  ← Single Blog (dynamic)
+│   │   │   │
+│   │   │   ├── career/
+│   │   │   │   ├── page.tsx                      ← All Jobs
+│   │   │   │   └── [jobId]/
+│   │   │   │       └── page.tsx                  ← Single Job (dynamic)
+│   │   │   │
+│   │   │   ├── contact/
+│   │   │   │   └── page.tsx
+│   │   │   │
+│   │   │   ├── gallery/
+│   │   │   │   └── page.tsx
+│   │   │   │
+│   │   │   └── testimonials/
+│   │   │       └── page.tsx
+│   │   │
+│   │   ├── (admin)/
+│   │   │   ├── layout.tsx                        ← Auth guard wrapper
+│   │   │   │
+│   │   │   ├── admin/
+│   │   │   │   ├── page.tsx                      ← Admin Dashboard
+│   │   │   │   │
+│   │   │   │   ├── projects/
+│   │   │   │   │   ├── page.tsx                  ← Manage Projects
+│   │   │   │   │   ├── new/
+│   │   │   │   │   │   └── page.tsx              ← Add Project
+│   │   │   │   │   └── [id]/
+│   │   │   │   │       └── edit/
+│   │   │   │   │           └── page.tsx          ← Edit Project
+│   │   │   │   │
+│   │   │   │   ├── blogs/
+│   │   │   │   │   ├── page.tsx                  ← Manage Blogs
+│   │   │   │   │   ├── new/
+│   │   │   │   │   │   └── page.tsx              ← Add Blog
+│   │   │   │   │   └── [id]/
+│   │   │   │   │       └── edit/
+│   │   │   │   │           └── page.tsx          ← Edit Blog
+│   │   │   │   │
+│   │   │   │   ├── career/
+│   │   │   │   │   ├── page.tsx                  ← Manage Jobs
+│   │   │   │   │   ├── new/
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   └── [id]/
+│   │   │   │   │       └── edit/
+│   │   │   │   │           └── page.tsx
+│   │   │   │   │
+│   │   │   │   ├── enquiries/
+│   │   │   │   │   └── page.tsx                  ← Contact form submissions
+│   │   │   │   │
+│   │   │   │   └── media/
+│   │   │   │       └── page.tsx                  ← Image/file manager
+│   │   │   │
+│   │   │   └── login/
+│   │   │       └── page.tsx                      ← Admin Login
+│   │   │
+│   │   ├── api/
+│   │   │   ├── contact/
+│   │   │   │   └── route.ts                      ← POST: contact form
+│   │   │   ├── career-apply/
+│   │   │   │   └── route.ts                      ← POST: job application
+│   │   │   └── revalidate/
+│   │   │       └── route.ts                      ← POST: ISR trigger
+│   │   │
+│   │   ├── layout.tsx                            ← Root layout (fonts, providers)
+│   │   ├── loading.tsx
+│   │   ├── error.tsx
+│   │   ├── not-found.tsx
+│   │   ├── sitemap.ts                            ← Dynamic XML sitemap (SEO)
+│   │   └── robots.ts                             ← robots.txt (SEO)
+│   │
+│   ├── components/
+│   │   │
+│   │   ├── ui/                                   ← Base UI primitives
+│   │   │   ├── Button.tsx
+│   │   │   ├── Input.tsx
+│   │   │   ├── Card.tsx
+│   │   │   ├── Modal.tsx
+│   │   │   ├── Badge.tsx
+│   │   │   ├── Skeleton.tsx
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── layout/                               ← Page structure
+│   │   │   ├── Navbar.tsx
+│   │   │   ├── Footer.tsx
+│   │   │   ├── Sidebar.tsx                       ← Admin sidebar
+│   │   │   ├── Breadcrumb.tsx
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── sections/                             ← Page sections (Home, About etc.)
+│   │   │   ├── HeroSection.tsx
+│   │   │   ├── AboutSection.tsx
+│   │   │   ├── StatsSection.tsx
+│   │   │   ├── TestimonialsSection.tsx
+│   │   │   ├── CTASection.tsx
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── projects/
+│   │   │   ├── ProjectCard.tsx
+│   │   │   ├── ProjectGrid.tsx
+│   │   │   ├── ProjectFilter.tsx
+│   │   │   ├── ProjectDetail.tsx
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── blogs/
+│   │   │   ├── BlogCard.tsx
+│   │   │   ├── BlogGrid.tsx
+│   │   │   ├── BlogEditor.tsx                    ← Rich text editor (admin)
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── forms/
+│   │   │   ├── ContactForm.tsx
+│   │   │   ├── CareerApplyForm.tsx
+│   │   │   ├── ProjectForm.tsx                   ← Admin: add/edit project
+│   │   │   ├── BlogForm.tsx                      ← Admin: add/edit blog
+│   │   │   └── index.ts
+│   │   │
+│   │   └── seo/                                  ← SEO components
+│   │       ├── JsonLd.tsx                        ← JSON-LD schema injector
+│   │       ├── BreadcrumbSchema.tsx
+│   │       └── index.ts
+│   │
+│   ├── firebase/                                 ← Firebase module layer
+│   │   ├── config.ts                             ← initializeApp, getFirestore
+│   │   ├── auth.ts                               ← signIn, signOut, onAuthChange
+│   │   ├── projects.ts                           ← Firestore CRUD: projects
+│   │   ├── blogs.ts                              ← Firestore CRUD: blogs
+│   │   ├── careers.ts                            ← Firestore CRUD: jobs
+│   │   ├── enquiries.ts                          ← Firestore: contact submissions
+│   │   └── storage.ts                            ← Firebase Storage uploads
+│   │
+│   ├── hooks/
+│   │   ├── useAuth.ts
+│   │   ├── useProjects.ts
+│   │   ├── useBlogs.ts
+│   │   ├── useCareers.ts
+│   │   └── useMediaUpload.ts
+│   │
+│   ├── lib/
+│   │   ├── seo.ts                                ← generateMetadata, JSON-LD builders
+│   │   ├── utils.ts                              ← cn(), slugify(), formatDate()
+│   │   ├── constants.ts                          ← site name, nav links, social URLs
+│   │   └── validators.ts                         ← Zod schemas for forms
+│   │
+│   ├── types/
+│   │   ├── project.ts
+│   │   ├── blog.ts
+│   │   ├── career.ts
+│   │   ├── enquiry.ts
+│   │   └── index.ts                              ← Barrel export
+│   │
+│   ├── providers/
+│   │   ├── AuthProvider.tsx                      ← Firebase Auth context
+│   │   └── QueryProvider.tsx                     ← TanStack Query wrapper
+│   │
+│   ├── store/                                    ← Zustand global state
+│   │   ├── authStore.ts
+│   │   └── uiStore.ts                            ← modals, toasts, loading
+│   │
+│   ├── assets/
+│   │   ├── images/
+│   │   └── icons/
+│   │
+│   └── middleware.ts                             ← Protect /admin/* routes
+│
+├── .env.local                                    ← Firebase keys (never commit)
+├── .env.example
+├── .gitignore
+├── next.config.ts
+├── tailwind.config.ts
+├── tsconfig.json
+└── package.json

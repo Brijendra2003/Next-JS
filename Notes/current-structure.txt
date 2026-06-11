@@ -1,0 +1,68 @@
+patil-builders/
+│
+├── public/
+│   ├── images/
+│   ├── icons/
+│   └── fonts/
+│
+├── src/
+│   │
+│   ├── app/
+│   │   ├── (public)/
+│   │   │   ├── page.tsx
+│   │   │   ├── about/
+│   │   │   ├── contact/
+│   │   │   └── projects/
+│   │   │
+│   │   ├── (auth)/
+│   │   │   ├── login/
+│   │   │   └── register/
+│   │   │
+│   │   ├── dashboard/
+│   │   │   ├── page.tsx
+│   │   │   ├── properties/
+│   │   │   ├── bookings/
+│   │   │   └── users/
+│   │   │
+│   │   ├── layout.tsx
+│   │   ├── loading.tsx
+│   │   ├── error.tsx
+│   │   └── not-found.tsx
+│   │
+│   ├── components/
+│   │   ├── ui/
+│   │   ├── forms/
+│   │   ├── layouts/
+│   │   └── shared/
+│   │
+│   ├── hooks/
+│   │
+│   ├── services/
+│   │   ├── auth.service.ts
+│   │   ├── property.service.ts
+│   │   └── booking.service.ts
+│   │
+│   ├── lib/
+│   │   ├── axios.ts
+│   │   ├── utils.ts
+│   │   ├── constants.ts
+│   │   └── validators.ts
+│   │
+│   ├── store/
+│   │
+│   ├── types/
+│   │
+│   ├── providers/
+│   │   ├── AuthProvider.tsx
+│   │   └── ThemeProvider.tsx
+│   │
+│   ├── assets/
+│   │   ├── images/
+│   │   └── icons/
+│   │
+│   └── middleware.ts
+│
+├── .env.local
+├── next.config.ts
+├── tsconfig.json
+└── package.json
